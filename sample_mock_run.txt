@@ -1,0 +1,74 @@
+[모드] 모의 실행(--mock): 실제 모델이 아니라 미리 정한 규칙이 도구를 호출한다.
+[목표] 부산 2박 3일, 예산 220,000원, 맛집 위주, 대중교통 (시험용 시나리오)
+
+--- 턴 1: 도구 호출 search_places ---
+인자: {"category": "맛집"}
+결과: {"count": 12, "places": [{"id": "p012", "name": "모래톱 브런치", "category": "맛집", "area": "광안리", "price": 16000, "open": "09:00", "close": "15:00", "stay": 50, "lat": 35.1523, "lng": 129.1191}, {"id": "p004", "name": "등대횟집", "category": "맛집", "area": "광안리", "price": 45000, "open": "11:30", "close": "22:00", "stay": 70, "lat": 35.1531, "lng": 129.1186}, {"id": "p009", "name": "기장 멸치쌈밥", "category": "맛집", "area": "기장", "price": 14000, "open": "11:00", "close": "20:30", "stay": 50, "lat": 35.2441, "lng": 129.2224}, {"id": "p010", "name": "포구 대게집", "category": "맛집", "area": "기장", "price": 55000, "open": "11:30", "close": "21:30", "stay": 80, "lat": 35.2459, "lng": 129.2219}, {"id": "p007", "name": "골목 호떡집", "category": "맛집", "area": "남포동", "price": 3000, "open": "10:00", "close": "21:00", "stay": 15, "lat": 35.0983, "lng": 129.0289}, {"id": "p003", "name": "새벽시장 어묵", "category": "맛집", "area": "남포동", "price": 6000, "open": "09:00", "close": "19:00", "stay": 30, "lat": 35.0975, "lng": 129.03}, {"id": "p002", "name": "파도집 밀면", "category": "맛집", "area": "서면", "price": 8500, "open": "10:30", "close": "20:30", "stay": 40, "lat": 35.1578, "lng": 129.0594}, {"id": "p005", "name": "소금길 돼지구이", "category": "맛집", "area": "서면", "price": 18000, "open": "16:00", "close": "23:00", "stay": 60, "lat": 35.1559, "lng": 129.0583}, {"id": "p006", "name": "해송 칼국수", "category": "맛집", "area": "송정", "price": 11000, "open": "11:00", "close": "20:00", "stay": 45, "lat": 35.1788, "lng": 129.199}, {"id": "p011", "name": "영도 조개구이", "category": "맛집", "area": "영도", "price": 28000, "open": "12:00", "close": "23:00", "stay": 70, "lat": 35.091, "lng": 129.0683}, {"id": "p001", "name": "바다마루 국밥", "category": "맛집", "area": "해운대", "price": 9000, "open": "07:00", "close": "21:00", "stay": 50, "lat": 35.1631, "lng": 129.1635}, {"id": "p008", "name": "윤슬 한정식", "category": "맛집", "area": "해운대", "price": 38000, "open": "11:30", "close": "21:00", "stay": 80, "lat": 35.1598, "lng": 129.1605}]}
+
+--- 턴 2: 도구 호출 search_places ---
+인자: {"category": "명소"}
+결과: {"count": 10, "places": [{"id": "p014", "name": "광안 야경 전망대", "category": "명소", "area": "광안리", "price": 0, "open": "17:00", "close": "23:30", "stay": 40, "lat": 35.1534, "lng": 129.1183}, {"id": "p019", "name": "갯바위 산책로", "category": "명소", "area": "기장", "price": 0, "open": "06:00", "close": "20:00", "stay": 60, "lat": 35.243, "lng": 129.223}, {"id": "p016", "name": "옛 포구 시장 구경", "category": "명소", "area": "남포동", "price": 0, "open": "09:00", "close": "20:00", "stay": 60, "lat": 35.0969, "lng": 129.0295}, {"id": "p021", "name": "서면 지하 갤러리", "category": "명소", "area": "서면", "price": 8000, "open": "11:00", "close": "19:00", "stay": 60, "lat": 35.157, "lng": 129.059}, {"id": "p017", "name": "구름다리 전망공원", "category": "명소", "area": "송도", "price": 15000, "open": "09:00", "close": "18:00", "stay": 90, "lat": 35.0764, "lng": 129.018}, {"id": "p015", "name": "해돋이 바다길", "category": "명소", "area": "송정", "price": 0, "open": "06:00", "close": "22:00", "stay": 50, "lat": 35.1795, "lng": 129.2002}, {"id": "p018", "name": "섬마을 벽화길", "category": "명소", "area": "영도", "price": 0, "open": "09:00", "close": "18:00", "stay": 70, "lat": 35.0885, "lng": 129.065}, {"id": "p020", "name": "해양 이야기관", "category": "명소", "area": "영도", "price": 5000, "open": "09:30", "close": "17:30", "stay": 80, "lat": 35.094, "lng": 129.072}, {"id": "p013", "name": "푸른모래 해변", "category": "명소", "area": "해운대", "price": 0, "open": "00:00", "close": "23:59", "stay": 60, "lat": 35.1587, "lng": 129.1604}, {"id": "p022", "name": "푸른숲 수족관", "category": "명소", "area": "해운대", "price": 29000, "open": "10:00", "close": "19:00", "stay": 120, "lat": 35.1605, "lng": 129.162}]}
+
+--- 턴 3: 도구 호출 search_places ---
+인자: {"category": "카페"}
+결과: {"count": 8, "places": [{"id": "p024", "name": "광안 창가 커피", "category": "카페", "area": "광안리", "price": 6000, "open": "09:00", "close": "23:00", "stay": 45, "lat": 35.1526, "lng": 129.1198}, {"id": "p029", "name": "기장 노을 베이커리", "category": "카페", "area": "기장", "price": 7500, "open": "10:00", "close": "21:00", "stay": 50, "lat": 35.245, "lng": 129.223}, {"id": "p025", "name": "남포 다락 찻집", "category": "카페", "area": "남포동", "price": 5500, "open": "10:00", "close": "21:00", "stay": 40, "lat": 35.0979, "lng": 129.031}, {"id": "p026", "name": "서면 오후의 빛", "category": "카페", "area": "서면", "price": 5800, "open": "09:30", "close": "22:00", "stay": 40, "lat": 35.1582, "lng": 129.0603}, {"id": "p030", "name": "송도 바람 찻방", "category": "카페", "area": "송도", "price": 5000, "open": "10:00", "close": "20:00", "stay": 40, "lat": 35.077, "lng": 129.0195}, {"id": "p027", "name": "송정 모래시계 카페", "category": "카페", "area": "송정", "price": 7000, "open": "10:00", "close": "22:00", "stay": 50, "lat": 35.1782, "lng": 129.1987}, {"id": "p028", "name": "영도 등대 커피", "category": "카페", "area": "영도", "price": 6500, "open": "10:00", "close": "20:00", "stay": 45, "lat": 35.0903, "lng": 129.0671}, {"id": "p023", "name": "해무 로스터스", "category": "카페", "area": "해운대", "price": 6500, "open": "08:00", "close": "22:00", "stay": 45, "lat": 35.1618, "lng": 129.165}]}
+
+--- 턴 4: 도구 호출 get_travel_time ---
+인자: {"origin_id": "p019", "destination_id": "p011", "mode": "대중교통"}
+결과: {"minutes": 86, "km": 28.6, "cost": 2200, "origin": "p019", "destination": "p011", "mode": "대중교통", "note": "좌표 사이 직선거리로 계산한 추정값이다."}
+
+--- 턴 5: 도구 호출 calculate_budget ---
+인자: {"items": [{"name": "윤슬 한정식", "amount": 38000}, {"name": "푸른숲 수족관", "amount": 29000}, {"name": "등대횟집", "amount": 45000}, {"name": "광안 창가 커피", "amount": 6000}, {"name": "포구 대게집", "amount": 55000}, {"name": "갯바위 산책로", "amount": 0}, {"name": "영도 조개구이", "amount": 28000}, {"name": "영도 등대 커피", "amount": 6500}, {"name": "구름다리 전망공원", "amount": 15000}, {"name": "골목 호떡집", "amount": 3000}, {"name": "옛 포구 시장 구경", "amount": 0}, {"name": "새벽시장 어묵", "amount": 6000}, {"name": "남포 다락 찻집", "amount": 5500}], "budget_total": 220000}
+결과: {"total": 237000, "by_item": [{"name": "윤슬 한정식", "amount": 38000}, {"name": "푸른숲 수족관", "amount": 29000}, {"name": "등대횟집", "amount": 45000}, {"name": "광안 창가 커피", "amount": 6000}, {"name": "포구 대게집", "amount": 55000}, {"name": "갯바위 산책로", "amount": 0}, {"name": "영도 조개구이", "amount": 28000}, {"name": "영도 등대 커피", "amount": 6500}, {"name": "구름다리 전망공원", "amount": 15000}, {"name": "골목 호떡집", "amount": 3000}, {"name": "옛 포구 시장 구경", "amount": 0}, {"name": "새벽시장 어묵", "amount": 6000}, {"name": "남포 다락 찻집", "amount": 5500}], "budget_total": 220000, "remaining": -17000, "within_budget": false}
+
+--- 턴 6: 도구 호출 check_plan ---
+인자: {"plan": {"days": [{"day": 1, "stops": [{"place_id": "p008", "start": "09:30"}, {"place_id": "p022", "start": "12:00"}, {"place_id": "p004", "start": "14:30"}, {"place_id": "p024", "start": "17:00"}]}, {"day": 2, "stops": [{"place_id": "p010", "start": "09:30"}, {"place_id": "p019", "start": "12:00"}, {"place_id": "p011", "start": "14:30"}, {"place_id": "p028", "start": "17:00"}]}, {"day": 3, "stops": [{"place_id": "p017", "start": "09:30"}, {"place_id": "p007", "start": "12:00"}, {"place_id": "p016", "start": "14:30"}, {"place_id": "p003", "start": "17:00"}, {"place_id": "p025", "start": "19:30"}]}]}, "constraints": {"budget_total": 220000, "nights": 2, "transport": "대중교통", "preferences": ["맛집"]}}
+결과: {"ok": false, "violation_count": 5, "violations": [{"rule": "영업시간", "day": 1, "detail": "윤슬 한정식은(는) 11:30에 문을 연다. 시작 09:30은 이르다.", "place_id": "p008", "kind": "early", "open": "11:30"}, {"rule": "영업시간", "day": 2, "detail": "포구 대게집은(는) 11:30에 문을 연다. 시작 09:30은 이르다.", "place_id": "p010", "kind": "early", "open": "11:30"}, {"rule": "장소 간 이동", "day": 2, "detail": "갯바위 산책로에서 영도 조개구이까지 대중교통 기준 약 86분이 걸려 40분을 넘는다.", "place_id": "p011", "from_id": "p019", "minutes": 86}, {"rule": "예산", "day": null, "detail": "비용 합계 252,700원이 예산 220,000원을 32,700원 넘는다.", "over": 32700}, {"rule": "취향 반영", "day": null, "detail": "선호 분류(맛집) 비중이 46%로 50%에 못 미친다.", "ratio": 0.46}], "summary": {"total_cost": 252700, "budget_total": 220000, "day_travel_minutes": {"day1": 17, "day2": 88, "day3": 11}, "preference_ratio": 0.46, "cost_note": "비용 = 장소별 1인 비용 + 장소 간 교통비(추정). 숙박과 출발지~목적지 왕복은 포함하지 않는다."}, "legs": [{"day": 1, "from": "p008", "to": "p022", "minutes": 1, "cost": 1500}, {"day": 1, "from": "p022", "to": "p004", "minutes": 16, "cost": 1500}, {"day": 1, "from": "p004", "to": "p024", "minutes": 0, "cost": 1500}, {"day": 2, "from": "p010", "to": "p019", "minutes": 1, "cost": 1500}, {"day": 2, "from": "p019", "to": "p011", "minutes": 86, "cost": 2200}, {"day": 2, "from": "p011", "to": "p028", "minutes": 1, "cost": 1500}, {"day": 3, "from": "p017", "to": "p007", "minutes": 10, "cost": 1500}, {"day": 3, "from": "p007", "to": "p016", "minutes": 1, "cost": 1500}, {"day": 3, "from": "p016", "to": "p003", "minutes": 0, "cost": 1500}, {"day": 3, "from": "p003", "to": "p025", "minutes": 0, "cost": 1500}]}
+
+--- 턴 7: 도구 호출 search_places ---
+인자: {"area": "기장", "category": "맛집"}
+결과: {"count": 2, "places": [{"id": "p009", "name": "기장 멸치쌈밥", "category": "맛집", "area": "기장", "price": 14000, "open": "11:00", "close": "20:30", "stay": 50, "lat": 35.2441, "lng": 129.2224}, {"id": "p010", "name": "포구 대게집", "category": "맛집", "area": "기장", "price": 55000, "open": "11:30", "close": "21:30", "stay": 80, "lat": 35.2459, "lng": 129.2219}]}
+
+--- 턴 8: 도구 호출 check_plan ---
+인자: {"plan": {"days": [{"day": 1, "stops": [{"place_id": "p008", "start": "11:30"}, {"place_id": "p001", "start": "13:30"}, {"place_id": "p004", "start": "15:00"}, {"place_id": "p024", "start": "16:50"}]}, {"day": 2, "stops": [{"place_id": "p006", "start": "11:00"}, {"place_id": "p019", "start": "12:25"}, {"place_id": "p009", "start": "14:05"}, {"place_id": "p028", "start": "15:35"}]}, {"day": 3, "stops": [{"place_id": "p017", "start": "09:30"}, {"place_id": "p007", "start": "11:40"}, {"place_id": "p016", "start": "12:35"}, {"place_id": "p003", "start": "14:15"}, {"place_id": "p025", "start": "15:25"}]}]}, "constraints": {"budget_total": 220000, "nights": 2, "transport": "대중교통", "preferences": ["맛집"]}}
+결과: {"ok": false, "violation_count": 2, "violations": [{"rule": "장소 간 이동", "day": 2, "detail": "기장 멸치쌈밥에서 영도 등대 커피까지 대중교통 기준 약 86분이 걸려 40분을 넘는다.", "place_id": "p028", "from_id": "p009", "minutes": 86}, {"rule": "시간 겹침", "day": 2, "detail": "기장 멸치쌈밥 일정이 14:55에 끝나고 이동에 86분이 걸려, 영도 등대 커피은(는) 16:21 이후에 시작할 수 있다.", "place_id": "p028", "earliest_start": "16:21"}], "summary": {"total_cost": 174700, "budget_total": 220000, "day_travel_minutes": {"day1": 18, "day2": 116, "day3": 11}, "preference_ratio": 0.54, "cost_note": "비용 = 장소별 1인 비용 + 장소 간 교통비(추정). 숙박과 출발지~목적지 왕복은 포함하지 않는다."}, "legs": [{"day": 1, "from": "p008", "to": "p001", "minutes": 2, "cost": 1500}, {"day": 1, "from": "p001", "to": "p004", "minutes": 16, "cost": 1500}, {"day": 1, "from": "p004", "to": "p024", "minutes": 0, "cost": 1500}, {"day": 2, "from": "p006", "to": "p019", "minutes": 29, "cost": 1500}, {"day": 2, "from": "p019", "to": "p009", "minutes": 1, "cost": 1500}, {"day": 2, "from": "p009", "to": "p028", "minutes": 86, "cost": 2200}, {"day": 3, "from": "p017", "to": "p007", "minutes": 10, "cost": 1500}, {"day": 3, "from": "p007", "to": "p016", "minutes": 1, "cost": 1500}, {"day": 3, "from": "p016", "to": "p003", "minutes": 0, "cost": 1500}, {"day": 3, "from": "p003", "to": "p025", "minutes": 0, "cost": 1500}]}
+
+--- 턴 9: 도구 호출 check_plan ---
+인자: {"plan": {"days": [{"day": 1, "stops": [{"place_id": "p008", "start": "11:30"}, {"place_id": "p001", "start": "13:30"}, {"place_id": "p004", "start": "15:00"}, {"place_id": "p024", "start": "16:50"}]}, {"day": 2, "stops": [{"place_id": "p006", "start": "11:00"}, {"place_id": "p019", "start": "12:25"}, {"place_id": "p009", "start": "14:05"}, {"place_id": "p029", "start": "15:35"}]}, {"day": 3, "stops": [{"place_id": "p017", "start": "09:30"}, {"place_id": "p007", "start": "11:40"}, {"place_id": "p016", "start": "12:35"}, {"place_id": "p003", "start": "14:15"}, {"place_id": "p025", "start": "15:25"}]}]}, "constraints": {"budget_total": 220000, "nights": 2, "transport": "대중교통", "preferences": ["맛집"]}}
+결과: {"ok": true, "violation_count": 0, "violations": [], "summary": {"total_cost": 175000, "budget_total": 220000, "day_travel_minutes": {"day1": 18, "day2": 30, "day3": 11}, "preference_ratio": 0.54, "cost_note": "비용 = 장소별 1인 비용 + 장소 간 교통비(추정). 숙박과 출발지~목적지 왕복은 포함하지 않는다."}, "legs": [{"day": 1, "from": "p008", "to": "p001", "minutes": 2, "cost": 1500}, {"day": 1, "from": "p001", "to": "p004", "minutes": 16, "cost": 1500}, {"day": 1, "from": "p004", "to": "p024", "minutes": 0, "cost": 1500}, {"day": 2, "from": "p006", "to": "p019", "minutes": 29, "cost": 1500}, {"day": 2, "from": "p019", "to": "p009", "minutes": 1, "cost": 1500}, {"day": 2, "from": "p009", "to": "p029", "minutes": 0, "cost": 1500}, {"day": 3, "from": "p017", "to": "p007", "minutes": 10, "cost": 1500}, {"day": 3, "from": "p007", "to": "p016", "minutes": 1, "cost": 1500}, {"day": 3, "from": "p016", "to": "p003", "minutes": 0, "cost": 1500}, {"day": 3, "from": "p003", "to": "p025", "minutes": 0, "cost": 1500}]}
+
+--- 턴 10: 최종 답변 ---
+=== 최종 일정 (모의 실행 결과) ===
+[1일차]
+  11:30~12:50  윤슬 한정식 (해운대, 맛집)  38,000원
+      이동 약 2분 (교통비 1,500원, 추정)
+  13:30~14:20  바다마루 국밥 (해운대, 맛집)  9,000원
+      이동 약 16분 (교통비 1,500원, 추정)
+  15:00~16:10  등대횟집 (광안리, 맛집)  45,000원
+      이동 약 0분 (교통비 1,500원, 추정)
+  16:50~17:35  광안 창가 커피 (광안리, 카페)  6,000원
+[2일차]
+  11:00~11:45  해송 칼국수 (송정, 맛집)  11,000원
+      이동 약 29분 (교통비 1,500원, 추정)
+  12:25~13:25  갯바위 산책로 (기장, 명소)  0원
+      이동 약 1분 (교통비 1,500원, 추정)
+  14:05~14:55  기장 멸치쌈밥 (기장, 맛집)  14,000원
+      이동 약 0분 (교통비 1,500원, 추정)
+  15:35~16:25  기장 노을 베이커리 (기장, 카페)  7,500원
+[3일차]
+  09:30~11:00  구름다리 전망공원 (송도, 명소)  15,000원
+      이동 약 10분 (교통비 1,500원, 추정)
+  11:40~11:55  골목 호떡집 (남포동, 맛집)  3,000원
+      이동 약 1분 (교통비 1,500원, 추정)
+  12:35~13:35  옛 포구 시장 구경 (남포동, 명소)  0원
+      이동 약 0분 (교통비 1,500원, 추정)
+  14:15~14:45  새벽시장 어묵 (남포동, 맛집)  6,000원
+      이동 약 0분 (교통비 1,500원, 추정)
+  15:25~16:05  남포 다락 찻집 (남포동, 카페)  5,500원
+비용 합계 175,000원 / 예산 220,000원 (남은 금액 45,000원, 숙박·왕복 제외)
+수정 이력:
+  - 1차 수정: 2일차 영도 조개구이 -> 기장 멸치쌈밥 (이동 시간 초과 해소); 2일차 포구 대게집(55,000원) -> 해송 칼국수(11,000원) (예산 초과 해소); 1일차 푸른숲 수족관 -> 바다마루 국밥 (취향 비중 확보)
+  - 2차 수정: 2일차 영도 등대 커피 -> 기장 노을 베이커리 (이동 시간 초과 해소)
+점검 결과: 위반 0건
+※ 모의 실행(--mock)이 만든 일정이며 모델이 생성한 것이 아니다. 장소와 가격은 가상 샘플 데이터다.
+
