@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>여행 계획 에이전트 시연</title>
+<meta name="claude:search" content="여행 계획 에이전트의 작동을 보여 주는 시연 페이지. 예산, 이동 수단, 취향을 고르고 실행하면 에이전트가 장소를 검색하고 일정을 짠 뒤 예산·이동 시간·영업시간을 점검해 스스로 고치는 과정을 턴별로 보여 준다. 가상 샘플 데이터와 규칙 기반 모의 모델을 쓴다. 노을 색 계열의 카드형 화면.">
+<style>
+:root{--bg:#f7f9fc;--card:#fff;--ink:#14213d;--sub:#5b6573;--line:#d5ddea;--blue:#1f5fbf;--red:#c0392b;--redbg:#fdecea;--green:#1e8e5a;--greenbg:#e6f5ee;--warn:#fff4d6;--warnink:#6b4e00}
+:root:not([data-theme="light"]){color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1624;--card:#18223a;--ink:#eef2fa;--sub:#a3aec2;--line:#2b3956;--blue:#7fb0ff;--red:#ff8b7d;--redbg:#3a1f22;--green:#59d19a;--greenbg:#14392b;--warn:#3a3010;--warnink:#ffe08a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1624;--card:#18223a;--ink:#eef2fa;--sub:#a3aec2;--line:#2b3956;--blue:#7fb0ff;--red:#ff8b7d;--redbg:#3a1f22;--green:#59d19a;--greenbg:#14392b;--warn:#3a3010;--warnink:#ffe08a}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;line-height:1.55}
+main{max-width:860px;margin:0 auto;padding:24px 16px 56px}
+h1{font-size:1.7rem;margin:0 0 4px}.sub{color:var(--sub);margin:0 0 16px}
+.warn{background:var(--warn);color:var(--warnink);border-radius:12px;padding:12px 14px;font-size:.92rem;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end}
+label{display:block;font-size:.85rem;color:var(--sub);margin-bottom:4px}
+input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+button{padding:11px 16px;border:0;border-radius:10px;background:var(--blue);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+.turn{display:flex;gap:12px}.n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:.85rem}
+.tool{font-weight:700}code{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:.85rem}
+.small{font-size:.9rem;color:var(--sub);margin-top:2px;word-break:break-all}
+.v{background:var(--redbg);color:var(--red);border-radius:8px;padding:6px 10px;margin-top:6px;font-size:.9rem}
+.ok{background:var(--greenbg);color:var(--green);border-radius:8px;padding:6px 10px;margin-top:6px;font-weight:700;font-size:.9rem}
+.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.93rem}
+td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.mv{color:var(--sub);font-size:.85rem}.hist{margin:6px 0 0;padding-left:18px;font-size:.92rem}
+h2{font-size:1.1rem;margin:20px 0 8px}
+</style>
+</head>
+<body>
+<main>
+<h1>🧭 여행 계획 에이전트 시연</h1>
+<p class="sub">목표를 받아 장소를 찾고, 일정을 짜고, 규칙으로 점검해 스스로 고치는 과정을 턴별로 보여 줍니다.</p>
+<div class="warn"><b>모의 실행 안내</b> 이 페이지는 실제 Gemini가 아니라 미리 정한 규칙이 도구를 호출하는 시연용 모의 모델로 움직입니다. 장소, 가격, 영업시간은 직접 만든 가상 샘플 데이터이고 이동 시간은 직선거리 기반 추정값입니다. 실제 Gemini 실행은 GitHub 저장소의 <code>agent.py</code>로 합니다.</div>
+<div class="card"><div class="form">
+<div><label for="b">총예산(원, 1인)</label><input id="b" type="number" value="220000" min="30000" step="10000"></div>
+<div><label for="t">이동 수단</label><select id="t"><option>대중교통</option><option>택시</option><option>도보</option></select></div>
+<div><label for="p">선호 분류</label><select id="p"><option>맛집</option><option>명소</option><option>카페</option></select></div>
+<div><button id="go">에이전트 실행</button></div>
+</div><p class="small">부산 2박 3일 기준입니다. 예산을 낮추면 점검과 수정이 더 많이 일어납니다.</p></div>
+<div id="log"></div>
+<div id="out"></div>
+</main>
+<script>
+const P=[["p001","바다마루 국밥","맛집","해운대",9000,"07:00","21:00",50,35.1631,129.1635],["p002","파도집 밀면","맛집","서면",8500,"10:30","20:30",40,35.1578,129.0594],["p003","새벽시장 어묵","맛집","남포동",6000,"09:00","19:00",30,35.0975,129.0300],["p004","등대횟집","맛집","광안리",45000,"11:30","22:00",70,35.1531,129.1186],["p005","소금길 돼지구이","맛집","서면",18000,"16:00","23:00",60,35.1559,129.0583],["p006","해송 칼국수","맛집","송정",11000,"11:00","20:00",45,35.1788,129.1990],["p007","골목 호떡집","맛집","남포동",3000,"10:00","21:00",15,35.0983,129.0289],["p008","윤슬 한정식","맛집","해운대",38000,"11:30","21:00",80,35.1598,129.1605],["p009","기장 멸치쌈밥","맛집","기장",14000,"11:00","20:30",50,35.2441,129.2224],["p010","포구 대게집","맛집","기장",55000,"11:30","21:30",80,35.2459,129.2219],["p011","영도 조개구이","맛집","영도",28000,"12:00","23:00",70,35.0910,129.0683],["p012","모래톱 브런치","맛집","광안리",16000,"09:00","15:00",50,35.1523,129.1191],["p013","푸른모래 해변","명소","해운대",0,"00:00","23:59",60,35.1587,129.1604],["p014","광안 야경 전망대","명소","광안리",0,"17:00","23:30",40,35.1534,129.1183],["p015","해돋이 바다길","명소","송정",0,"06:00","22:00",50,35.1795,129.2002],["p016","옛 포구 시장 구경","명소","남포동",0,"09:00","20:00",60,35.0969,129.0295],["p017","구름다리 전망공원","명소","송도",15000,"09:00","18:00",90,35.0764,129.0180],["p018","섬마을 벽화길","명소","영도",0,"09:00","18:00",70,35.0885,129.0650],["p019","갯바위 산책로","명소","기장",0,"06:00","20:00",60,35.2430,129.2230],["p020","해양 이야기관","명소","영도",5000,"09:30","17:30",80,35.0940,129.0720],["p021","서면 지하 갤러리","명소","서면",8000,"11:00","19:00",60,35.1570,129.0590],["p022","푸른숲 수족관","명소","해운대",29000,"10:00","19:00",120,35.1605,129.1620],["p023","해무 로스터스","카페","해운대",6500,"08:00","22:00",45,35.1618,129.1650],["p024","광안 창가 커피","카페","광안리",6000,"09:00","23:00",45,35.1526,129.1198],["p025","남포 다락 찻집","카페","남포동",5500,"10:00","21:00",40,35.0979,129.0310],["p026","서면 오후의 빛","카페","서면",5800,"09:30","22:00",40,35.1582,129.0603],["p027","송정 모래시계 카페","카페","송정",7000,"10:00","22:00",50,35.1782,129.1987],["p028","영도 등대 커피","카페","영도",6500,"10:00","20:00",45,35.0903,129.0671],["p029","기장 노을 베이커리","카페","기장",7500,"10:00","21:00",50,35.2450,129.2230],["p030","송도 바람 찻방","카페","송도",5000,"10:00","20:00",40,35.0770,129.0195]].map(a=>({id:a[0],name:a[1],category:a[2],area:a[3],price:a[4],open:a[5],close:a[6],stay:a[7],lat:a[8],lng:a[9]}));
+const PL=Object.fromEntries(P.map(p=>[p.id,p]));
+const tm=s=>{const[h,m]=s.split(":");return+h*60+ +m},hm=n=>String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0"),won=n=>n.toLocaleString("ko-KR")+"원";
+const dist=(a,b)=>{const r=Math.PI/180,dl=(b.lat-a.lat)*r,dg=(b.lng-a.lng)*r,x=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dg/2)**2;return 12742*Math.asin(Math.sqrt(x))};
+const SPD={"도보":4,"대중교통":20,"택시":30};
+const est=(a,b,mode)=>{const km=dist(PL[a],PL[b])*1.3;return{minutes:Math.round(km/SPD[mode]*60),km:+km.toFixed(1),cost:mode==="도보"?0:mode==="대중교통"?(km<=10?1500:2200):Math.round((4800+Math.max(0,km-2)*1100)/100)*100}};
+const TOOLS={
+search_places:({area,category,max_price})=>{const l=P.filter(p=>(!area||p.area===area)&&(!category||p.category===category)&&(max_price==null||p.price<=max_price));return{count:l.length,places:l}},
+get_travel_time:({origin_id,destination_id,mode})=>est(origin_id,destination_id,mode||"대중교통"),
+calculate_budget:({items,budget_total})=>{const total=items.reduce((s,i)=>s+i.amount,0);return{total,budget_total,remaining:budget_total-total,within_budget:total<=budget_total}},
+check_plan:({plan,constraints:c})=>{const V=[],legs=[],add=(rule,day,detail,x={})=>V.push({rule,day,detail,...x});let cost=0,tot=0,pref=0;const seen=new Set();
+if(plan.days.length!==c.nights+1)add("일수",null,"일수가 맞지 않는다.");
+for(const dy of plan.days){const d=dy.day,st=dy.stops;if(st.length<3||st.length>5)add("방문 수",d,`${d}일차 방문이 ${st.length}곳이다. 하루 3~5곳이어야 한다.`);let prev=null,ts=0;
+for(const s of st){const p=PL[s.place_id];if(!p){add("장소 확인",d,s.place_id+"는 없는 장소다.");prev=null;continue}
+if(seen.has(p.id))add("중복 방문",d,p.name+"을(를) 중복해서 넣었다.");seen.add(p.id);tot++;if(c.preferences.includes(p.category))pref++;
+const a=tm(s.start),e=a+p.stay;
+if(a<tm(p.open))add("영업시간",d,`${p.name}은(는) ${p.open}에 문을 연다. 시작 ${s.start}은 이르다.`,{place_id:p.id,kind:"early"});
+if(e>tm(p.close))add("영업시간",d,`${p.name}은(는) ${p.close}에 닫는다. 체류가 ${hm(e)}까지 이어진다.`,{place_id:p.id,kind:"late"});
+cost+=p.price;
+if(prev){const t=est(prev.p.id,p.id,c.transport);legs.push({day:d,from:prev.p.id,to:p.id,minutes:t.minutes,cost:t.cost});ts+=t.minutes;cost+=t.cost;
+if(t.minutes>40)add("장소 간 이동",d,`${prev.p.name}에서 ${p.name}까지 ${c.transport} 기준 약 ${t.minutes}분이 걸려 40분을 넘는다.`,{place_id:p.id,from_id:prev.p.id});
+if(a<prev.e+t.minutes)add("시간 겹침",d,`${p.name}은(는) ${hm(prev.e+t.minutes)} 이후에 시작할 수 있다.`,{place_id:p.id})}
+prev={p,e}}
+if(ts>120)add("하루 이동 시간",d,`${d}일차 이동 시간 합계가 ${ts}분으로 120분을 넘는다.`)}
+if(cost>c.budget_total)add("예산",null,`비용 합계 ${won(cost)}이 예산 ${won(c.budget_total)}을 ${won(cost-c.budget_total)} 넘는다.`,{over:cost-c.budget_total});
+const ratio=tot?pref/tot:1;if(ratio<.5)add("취향 반영",null,`선호 분류 비중이 ${Math.round(ratio*100)}%로 50%에 못 미친다.`);
+return{ok:!V.length,violations:V,summary:{total_cost:cost,budget_total:c.budget_total},legs}}};
+const DRAFT=[["p008","p022","p004","p024"],["p010","p019","p011","p028"],["p017","p007","p016","p003","p025"]];
+const naive=days=>({days:days.map((ids,i)=>({day:i+1,stops:ids.map((id,k)=>({place_id:id,start:hm(570+150*k)}))}))});
+const aware=days=>({days:days.map((ids,i)=>{let t=570;return{day:i+1,stops:ids.map(id=>{const p=PL[id],s=Math.max(t,tm(p.open));t=s+p.stay+40;return{place_id:id,start:hm(s)}})}})});
+function* planner(B,T,PF){
+const cons={budget_total:B,nights:2,transport:T,preferences:[PF]},pool={},hist=[];const absorb=r=>(r.places||[]).forEach(p=>pool[p.id]=p);
+const cand=(used,cat,near,o={})=>{const mk=o.maxKm===undefined?8:o.maxKm;const L=Object.values(pool).filter(p=>p.category===cat&&!used.has(p.id)&&(o.maxPrice==null||p.price<=o.maxPrice)&&(!o.minClose||tm(p.close)>=tm(o.minClose))&&(mk==null||dist(pool[near],p)<=mk)).map(p=>o.cheapest?[p.price,dist(pool[near],p),p.id]:[dist(pool[near],p),p.price,p.id]);L.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);return L.length?L[0][2]:null};
+const nb=(ids,i)=>i>0?ids[i-1]:ids.length>1?ids[1]:null;
+for(const c of["맛집","명소","카페"])absorb(yield["search_places",{category:c}]);
+const days=DRAFT.map(d=>[...d]);let plan=naive(days);
+yield["get_travel_time",{origin_id:"p019",destination_id:"p011",mode:T}];
+yield["calculate_budget",{items:days.flat().map(i=>({name:pool[i].name,amount:pool[i].price})),budget_total:B}];
+let res,searched=false;
+for(let rev=0;rev<=4;rev++){
+res=yield["check_plan",{plan,constraints:cons}];if(res.ok||rev===4)break;
+const V=res.violations,used=new Set(days.flat()),ch=[];
+const hops=V.filter(v=>v.rule==="장소 간 이동").map(v=>[v.day,v.place_id]);
+for(const v of V.filter(v=>v.rule==="하루 이동 시간")){const L=res.legs.filter(l=>l.day===v.day);if(L.length)hops.push([v.day,L.reduce((a,b)=>b.minutes>a.minutes?b:a).to])}
+for(const[d,pid]of hops){const ids=days[d-1],i=ids.indexOf(pid);if(i<1)continue;const near=ids[i-1],cat=pool[pid].category;
+if(!searched){searched=true;absorb(yield["search_places",{area:pool[near].area,category:cat}])}
+const nw=cand(used,cat,near,{maxKm:null});if(nw){ids[i]=nw;used.delete(pid);used.add(nw);ch.push(`${d}일차 ${pool[pid].name} → ${pool[nw].name} (이동 시간 초과 해소)`)}else{ids.splice(i,1);used.delete(pid);ch.push(`${d}일차 ${pool[pid].name} 제외 (이동 시간 초과 해소)`)}}
+for(const v of V.filter(v=>v.rule==="영업시간"&&v.kind==="late")){const di=days.findIndex(x=>x.includes(v.place_id));if(di<0)continue;const ids=days[di],i=ids.indexOf(v.place_id),near=nb(ids,i);if(near==null)continue;const nw=cand(used,pool[v.place_id].category,near,{minClose:"19:00",maxKm:null});if(nw){const o=ids[i];ids[i]=nw;used.delete(o);used.add(nw);ch.push(`${di+1}일차 ${pool[o].name} → ${pool[nw].name} (영업 종료 시각 충돌 해소)`)}}
+const over=(V.find(v=>v.rule==="예산")||{}).over||0;
+if(over>0){let saved=0;const L=days.flatMap((ids,di)=>ids.map(id=>[pool[id].price,di+1,id])).sort((a,b)=>b[0]-a[0]);
+for(const[price,d,pid]of L){if(saved>=over||price===0)break;const ids=days[d-1],i=ids.indexOf(pid),near=nb(ids,i);if(near==null)continue;const nw=cand(used,pool[pid].category,near,{maxPrice:price-1,cheapest:true});if(nw){ids[i]=nw;used.delete(pid);used.add(nw);saved+=price-pool[nw].price;ch.push(`${d}일차 ${pool[pid].name}(${won(price)}) → ${pool[nw].name}(${won(pool[nw].price)}) (예산 초과 해소)`)}}}
+if(V.some(v=>v.rule==="취향 반영")){const tot=days.reduce((s,x)=>s+x.length,0);let need=Math.ceil(tot/2)-days.flat().filter(i=>pool[i].category===PF).length;
+const L=days.flatMap((ids,di)=>ids.filter(id=>pool[id].category!==PF).map(id=>[pool[id].price,di+1,id])).sort((a,b)=>b[0]-a[0]);
+for(const[price,d,pid]of L){if(need<=0)break;const ids=days[d-1],i=ids.indexOf(pid),near=nb(ids,i);if(near==null)continue;const nw=cand(used,PF,near,{cheapest:true});if(nw){ids[i]=nw;used.delete(pid);used.add(nw);need--;ch.push(`${d}일차 ${pool[pid].name} → ${pool[nw].name} (취향 비중 확보)`)}}}
+for(const v of V.filter(v=>v.rule==="방문 수")){const ids=days[v.day-1];if(ids.length>5)ch.push(`${v.day}일차 ${pool[ids.pop()].name} 제외 (방문 수 조정)`);else if(ids.length&&ids.length<3){const nw=cand(used,"카페",ids[ids.length-1],{cheapest:true})||cand(used,"명소",ids[ids.length-1],{cheapest:true});if(nw){ids.push(nw);used.add(nw);ch.push(`${v.day}일차 ${pool[nw].name} 추가 (방문 수 조정)`)}}}
+if(!ch.length)ch.push("시간 재배치 (영업시간·이동 여유 반영)");
+hist.push(`${rev+1}차 수정: `+ch.join("; "));plan=aware(days)}
+yield["final",{plan,res,hist,pool}]}
+const $=id=>document.getElementById(id),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const brief={search_places:(a,o)=>`${[a.area,a.category].filter(Boolean).join(" ")||"전체"} 검색 → ${o.count}곳`,get_travel_time:(a,o)=>`${o.minutes}분 · ${o.km}km · 교통비 ${won(o.cost)}(추정)`,calculate_budget:(a,o)=>`합계 ${won(o.total)} / 예산 ${won(o.budget_total)} (${o.within_budget?"범위 안":"초과"})`};
+function card(n,name,args,out){const el=document.createElement("div");el.className="card turn";let body="";
+if(name==="check_plan"){body=out.ok?`<div class="ok">위반 0건 · 점검 통과</div>`:`<div class="small">위반 ${out.violations.length}건 발견</div>`+out.violations.map(v=>`<div class="v"><b>${v.rule}</b> ${v.detail}</div>`).join("")}else body=`<div class="small">${brief[name](args,out)}</div>`;
+el.innerHTML=`<div class="n">${n}</div><div style="min-width:0"><div class="tool">도구 호출 <code>${name}</code></div>${body}</div>`;$("log").appendChild(el);el.scrollIntoView({block:"nearest",behavior:"smooth"})}
+function final(n,f){const{plan,res,hist,pool}=f,lg={};res.legs.forEach(l=>lg[l.day+l.from+l.to]=l);
+let h=`<h2>턴 ${n}: 최종 일정</h2>`;
+for(const dy of plan.days){h+=`<div class="card"><b>${dy.day}일차</b><div class="table-wrap"><table>`;let pv=null;
+for(const s of dy.stops){const p=pool[s.place_id];if(pv){const l=lg[dy.day+pv+p.id];if(l)h+=`<tr class="mv"><td></td><td colspan="2">↓ 이동 약 ${l.minutes}분 (교통비 ${won(l.cost)}, 추정)</td></tr>`}
+h+=`<tr><td>${s.start}~${hm(tm(s.start)+p.stay)}</td><td>${p.name}<span class="mv"> ${p.area}·${p.category}</span></td><td>${won(p.price)}</td></tr>`;pv=p.id}
+h+=`</table></div></div>`}
+const t=res.summary.total_cost,b=res.summary.budget_total;
+h+=`<div class="card"><b>비용 합계 ${won(t)} / 예산 ${won(b)}</b> <span class="small">(남은 금액 ${won(b-t)}, 숙박·왕복 제외)</span>`;
+if(hist.length)h+=`<h2>수정 이력</h2><ul class="hist">${hist.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+h+=res.ok?`<div class="ok">점검 결과: 위반 0건</div>`:`<h2>해결하지 못한 항목</h2>`+res.violations.map(v=>`<div class="v"><b>${v.rule}</b> ${v.detail}</div>`).join("");
+h+=`<p class="small">※ 모의 실행이 만든 일정입니다. 장소와 가격은 가상 샘플 데이터입니다.</p></div>`;$("out").innerHTML=h}
+$("go").onclick=async()=>{const btn=$("go");btn.disabled=true;$("log").innerHTML="";$("out").innerHTML="";
+const B=Math.max(30000,+$("b").value||220000),g=planner(B,$("t").value,$("p").value);let r=g.next(),n=0;
+while(!r.done){const[name,args]=r.value;if(name==="final"){final(n+1,args);break}n++;const out=TOOLS[name](args);card(n,name,args,out);await sleep(520);r=g.next(out)}
+btn.disabled=false};
+</script>
+</body>
+</html>
