@@ -4,7 +4,7 @@
 
 > 브라우저에서 에이전트의 점검·수정 과정을 볼 수 있는 시연 페이지입니다. 이 페이지는 키 없이 도는 규칙 기반 모의 모델로 움직이며, 실제 Gemini 실행은 아래 실행 방법을 따릅니다.
 
-![여행 계획 에이전트](https://raw.githubusercontent.com/chadh021018-pixel/travel-agent/main/cover_illust.png)
+![여행 계획 에이전트](https://raw.githubusercontent.com/chadh021018-pixel/travel-agent/main/main_image.png)
 
 목적지, 기간, 예산, 취향을 말하면 스스로 장소를 찾고 일정을 짜는 여행 계획 에이전트입니다. 일정을 한 번 내놓고 끝내지 않고, 예산 초과나 과도한 이동 시간, 영업시간 충돌이 있는지 점검한 뒤 어긋난 부분을 고쳐 다시 계산합니다.
 
